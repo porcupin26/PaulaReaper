@@ -4,6 +4,8 @@ A VST3 instrument for Windows and Linux built around Paula, the Amiga's sound ch
 
 It imported 190 of the 213 module formats it was tried with. The Amiga's own formats are played by their original replayers on an emulated Amiga, which shows exactly what they tell the chip. Tracker modules from the PC and other computers are played through Paula as well, on as many chips as they need.
 
+> **Beta:** PaulaReaper is beta software and has bugs. Some modules may not load, and some may play incorrectly.
+
 > **Source code:** this repository holds the release bundles only. The source code will be provided here later.
 
 ## Download
@@ -82,7 +84,7 @@ REAPER's render of a ProTracker or FastTracker module came out the same as the m
 
 - Channels that the replayer mixes are left out.
 - A plug-in holds 256 samples. Replayers that calculate their waveforms can use more, as AHX does, and then rare ones are replaced by similar ones.
-- Where a replayer never restarts its waveforms, notes of the same pitch in a row are one long note.
+- Where a replayer lets a waveform run on instead of restarting it, the notes are guessed from changes in volume and pitch. Notes of the same pitch with no rest between them become one long note. A note after a rest starts its waveform again, where the original let it run on silently, which can change the sound slightly.
 
 ## Save a sound
 
